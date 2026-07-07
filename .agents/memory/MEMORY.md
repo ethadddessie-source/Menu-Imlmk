@@ -1,0 +1,1 @@
+- [AL-RISALA import quirks](al-risala-import.md) — Supabase db.ts needs `as any` cast; route handlers need explicit `return;` after early res sends due to noImplicitReturns.
