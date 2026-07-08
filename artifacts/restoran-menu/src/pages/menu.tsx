@@ -14,32 +14,32 @@ const API_BASE = "/api";
 const BUNDLE_KEY = "al_bundle_v2";
 const BUNDLE_TTL = 30 * 60_000;
 
-type Lang = "en" | "am";
-interface LangMap { en: string; am: string; }
+type Lang = "en" | "am" | "om";
+interface LangMap { en: string; am: string; om?: string; }
 interface MenuItem { id: string; name: LangMap; description: LangMap; price: number; category: string; image: string; }
 interface Category { id: string; name: LangMap; order: number; }
 interface Bundle { menu: MenuItem[]; categories: Category[]; settings: { logo: string | null; restaurantName: string }; }
 interface CartItem { item: MenuItem; qty: number; }
 
 const T = {
-  callWaiter:        { en: "Call Waiter",           am: "አስተናጋጅ ይጥሩ"        },
-  calling:           { en: "Calling…",               am: "እየጠሩ ነው…"           },
-  waiterComing:      { en: "Waiter Coming!",          am: "አስተናጋጅ መጣ!"         },
-  searchPlaceholder: { en: "Search menu…",            am: "ሜኑ ፈልግ…"            },
-  noResults:         { en: "No items found",          am: "ምንም ምርት አልተገኘም"     },
-  noResultsSub:      { en: "Try a different keyword", am: "ሌላ ቃል ይሞክሩ"        },
-  myOrder:           { en: "My Orders",               am: "የኔ ትዕዛዞች"            },
-  addToOrder:        { en: "Add",                     am: "ጨምር"                },
-  emptyCart:         { en: "Your order is empty",     am: "ትዕዛዙ ባዶ ነው"         },
-  emptyCartSub:      { en: "Tap + on items to add",   am: "ምርቶች ላይ + ይጫኑ"     },
-  total:             { en: "Total",                   am: "ጠቅላላ"               },
-  note:              { en: "Note for kitchen…",       am: "ለምግብ ቤት ማስታወሻ…"   },
-  placeOrder:        { en: "Place Order",             am: "ትዕዛዝ ላክ"           },
-  placing:           { en: "Sending…",                am: "እየላከ…"              },
-  orderSent:         { en: "Order Sent! 🎉",          am: "ትዕዛዝ ተልኳል! 🎉"    },
-  orderFail:         { en: "Failed, try again",       am: "አልተሳካም፣ ሞክሩ"       },
-  items:             { en: "items",                   am: "ምርቶች"              },
-  ordered:           { en: "Ordered",                 am: "ታዝዟል"              },
+  callWaiter:        { en: "Call Waiter",           am: "አስተናጋጅ ይጥሩ",        om: "Qoree Bitaa Waami"        },
+  calling:           { en: "Calling…",               am: "እየጠሩ ነው…",           om: "Waamaa jira…"             },
+  waiterComing:      { en: "Waiter Coming!",          am: "አስተናጋጅ መጣ!",         om: "Qoreen Bitaa dhufa!"      },
+  searchPlaceholder: { en: "Search menu…",            am: "ሜኑ ፈልግ…",            om: "Nyaata barbaadi…"          },
+  noResults:         { en: "No items found",          am: "ምንም ምርት አልተገኘም",     om: "Wanti argame hin jiru"    },
+  noResultsSub:      { en: "Try a different keyword", am: "ሌላ ቃል ይሞክሩ",        om: "Jecha biraa yaali"        },
+  myOrder:           { en: "My Orders",               am: "የኔ ትዕዛዞች",            om: "Ajaja Koo"                },
+  addToOrder:        { en: "Add",                     am: "ጨምር",                om: "Dabaluu"                  },
+  emptyCart:         { en: "Your order is empty",     am: "ትዕዛዙ ባዶ ነው",         om: "Ajajni keessan duwwaadha" },
+  emptyCartSub:      { en: "Tap + on items to add",   am: "ምርቶች ላይ + ይጫኑ",     om: "Wantootarra + tuqi"       },
+  total:             { en: "Total",                   am: "ጠቅላላ",               om: "Walii Gala"               },
+  note:              { en: "Note for kitchen…",       am: "ለምግብ ቤት ማስታወሻ…",   om: "Yaada dabalataa…"         },
+  placeOrder:        { en: "Place Order",             am: "ትዕዛዝ ላክ",           om: "Ajaja Ergi"               },
+  placing:           { en: "Sending…",                am: "እየላከ…",              om: "Ergaa jira…"              },
+  orderSent:         { en: "Order Sent! 🎉",          am: "ትዕዛዝ ተልኳል! 🎉",    om: "Ajajni Ergame! 🎉"        },
+  orderFail:         { en: "Failed, try again",       am: "አልተሳካም፣ ሞክሩ",       om: "Hin milkoofne, irra deebi'i" },
+  items:             { en: "items",                   am: "ምርቶች",              om: "wantoota"                 },
+  ordered:           { en: "Ordered",                 am: "ታዝዟል",              om: "Ajajame"                  },
 } as const;
 const t = (key: keyof typeof T, lang: Lang) => T[key][lang];
 
@@ -296,14 +296,14 @@ function CartDrawer({
             </div>
             <div className="text-center">
               <p className="font-bold text-[#1B2A4A] text-xl mb-1">
-                {lang === "en" ? "Order Sent!" : lang === "am" ? "ትዕዛዝ ተልኳል!" : "Sipariş Gönderildi!"}
+                {lang === "en" ? "Order Sent!" : lang === "am" ? "ትዕዛዝ ተልኳል!" : "Ajajni Ergame!"}
               </p>
               <p className="text-stone-400 text-sm">
-                {lang === "en" ? "Your order is being prepared" : lang === "am" ? "ትዕዛዝዎ እየተዘጋጀ ነው" : "Siparişiniz hazırlanıyor"}
+                {lang === "en" ? "Your order is being prepared" : lang === "am" ? "ትዕዛዝዎ እየተዘጋጀ ነው" : "Ajajni keessan qophaa'aa jira"}
               </p>
             </div>
             <div className="mt-2 px-6 py-3 bg-stone-50 rounded-2xl">
-              <p className="text-stone-400 text-xs text-center">{lang === "en" ? "Total" : lang === "am" ? "ጠቅላላ" : "Toplam"}</p>
+              <p className="text-stone-400 text-xs text-center">{lang === "en" ? "Total" : lang === "am" ? "ጠቅላላ" : "Walii Gala"}</p>
               <p className="font-black text-[#1B2A4A] text-2xl text-center">{successTotal.toLocaleString()} ETB</p>
             </div>
           </div>
@@ -316,7 +316,7 @@ function CartDrawer({
             <div className="text-center">
               <p className="font-bold text-red-600 text-lg mb-1">{t("orderFail", lang)}</p>
               <p className="text-stone-400 text-sm">
-                {lang === "en" ? "Please try again" : lang === "am" ? "እባክዎ እንደገና ሞክሩ" : "Lütfen tekrar deneyin"}
+                {lang === "en" ? "Please try again" : lang === "am" ? "እባክዎ እንደገና ሞክሩ" : "Irra deebi'ii yaali"}
               </p>
             </div>
           </div>
@@ -333,10 +333,10 @@ function CartDrawer({
               <div className="w-10 h-10 rounded-xl bg-[#C1440E]/15 flex items-center justify-center text-xl flex-shrink-0">✍️</div>
               <div className="flex-1 text-left">
                 <p className="text-sm font-bold text-[#C1440E]">
-                  {lang === "en" ? "Leave a Review" : lang === "am" ? "አስተያየት ይስጡ" : "Yorum Bırakın"}
+                  {lang === "en" ? "Leave a Review" : lang === "am" ? "አስተያየት ይስጡ" : "Yaada Kee Kenni"}
                 </p>
                 <p className="text-xs text-[#C1440E]/70 mt-0.5">
-                  {lang === "en" ? "Share your feedback with us" : lang === "am" ? "አስተያየቶን ያጋሩልን" : "Görüşlerinizi bizimle paylaşın"}
+                  {lang === "en" ? "Share your feedback with us" : lang === "am" ? "አስተያየቶን ያጋሩልን" : "Yaada kee nu waliin qoodi"}
                 </p>
               </div>
               <MessageSquarePlus className="w-4 h-4 text-[#C1440E] flex-shrink-0" />
@@ -351,13 +351,15 @@ function CartDrawer({
                       <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-green-800 text-sm">
-                          {lang === "en" ? "Order placed!" : "ትዕዛዝ ተልኳል!"}
+                          {lang === "en" ? "Order placed!" : lang === "am" ? "ትዕዛዝ ተልኳል!" : "Ajajni Erga'e!"}
                         </p>
                         <p className="text-green-600 text-xs flex items-center gap-1 mt-0.5">
                           <Clock className="w-3 h-3" />
                           {lang === "en"
                             ? `Shown for ${minsLeft} more min${minsLeft !== 1 ? "s" : ""}`
-                            : `${minsLeft} ደቂቃ ይታያል`}
+                            : lang === "am"
+                            ? `${minsLeft} ደቂቃ ይታያል`
+                            : `Daqiiqaa ${minsLeft} mul'ata`}
                         </p>
                       </div>
                       <button onClick={onClearLastOrder} className="p-1 text-green-400 hover:text-green-600 transition-colors flex-shrink-0 touch-manipulation">
@@ -384,13 +386,13 @@ function CartDrawer({
                     {lastOrder.note && (
                       <div className="mt-3 px-4 py-2.5 bg-stone-50 rounded-2xl text-xs text-stone-500 italic border border-stone-100">
                         <span className="font-bold not-italic text-stone-400 text-[10px] uppercase tracking-wide block mb-1">
-                          {lang === "en" ? "Note" : "ማስታወሻ"}
+                          {lang === "en" ? "Note" : lang === "am" ? "ማስታወሻ" : "Yaadaannoo"}
                         </span>
                         {lastOrder.note}
                       </div>
                     )}
                     <div className="flex items-center justify-between mt-3 px-1">
-                      <span className="text-stone-400 text-sm">{lang === "en" ? "Total" : "ጠቅላላ"}</span>
+                      <span className="text-stone-400 text-sm">{lang === "en" ? "Total" : lang === "am" ? "ጠቅላላ" : "Walii Gala"}</span>
                       <span className="font-bold text-[#1B2A4A] text-base">{lastOrder.total} ETB</span>
                     </div>
                   </div>
@@ -476,10 +478,10 @@ export default function MenuPage() {
 
 /* ─── Review Modal ─────────────────────────────────────────────────── */
 const MOODS = [
-  { emoji: "😍", label: { en: "Excellent", am: "አስደናቂ",       tr: "Harika" }, color: "bg-green-50 border-green-300 text-green-700"   },
-  { emoji: "😊", label: { en: "Good",      am: "ጥሩ",          tr: "İyi"    }, color: "bg-lime-50 border-lime-300 text-lime-700"     },
-  { emoji: "😐", label: { en: "Okay",      am: "መካከለኛ",       tr: "Orta"   }, color: "bg-yellow-50 border-yellow-300 text-yellow-700" },
-  { emoji: "😕", label: { en: "Poor",      am: "አልተመቸኝም",    tr: "Kötü"   }, color: "bg-orange-50 border-orange-300 text-orange-700" },
+  { emoji: "😍", label: { en: "Excellent", am: "አስደናቂ",    om: "Baay'ee Gaarii" }, color: "bg-green-50 border-green-300 text-green-700"   },
+  { emoji: "😊", label: { en: "Good",      am: "ጥሩ",       om: "Gaarii"         }, color: "bg-lime-50 border-lime-300 text-lime-700"     },
+  { emoji: "😐", label: { en: "Okay",      am: "መካከለኛ",    om: "Giddugaleessa"  }, color: "bg-yellow-50 border-yellow-300 text-yellow-700" },
+  { emoji: "😕", label: { en: "Poor",      am: "አልተመቸኝም", om: "Gaaritti Miti"  }, color: "bg-orange-50 border-orange-300 text-orange-700" },
 ] as const;
 
 function ReviewModal({ open, onClose, tableId, lang }: {
@@ -491,7 +493,7 @@ function ReviewModal({ open, onClose, tableId, lang }: {
   const [comment, setComment] = useState("");
   const [status, setStatus]   = useState<"idle" | "sending" | "done" | "error">("idle");
 
-  const lbl = (map: Record<string, string>) => map[lang] ?? map.en;
+  const lbl = (map: Record<string, string>) => map[lang as string] ?? map["en"];
 
   const reset = () => { setMood(null); setStars(0); setHoverStar(0); setComment(""); setStatus("idle"); };
 
@@ -550,10 +552,10 @@ function ReviewModal({ open, onClose, tableId, lang }: {
             <div className="flex items-center justify-between px-5 pt-2 pb-4">
               <div>
                 <h2 className="text-lg font-bold text-[#1B2A4A]">
-                  {lbl({ en: "Leave a Review", am: "አስተያየት ይስጡ", tr: "Yorum Bırakın" })}
+                  {lbl({ en: "Leave a Review", am: "አስተያየት ይስጡ", om: "Yaada Kee Kenni" })}
                 </h2>
                 <p className="text-xs text-stone-400 mt-0.5">
-                  {lbl({ en: "Your feedback helps us improve", am: "አስተያየቶ እናሻሽለን", tr: "Görüşleriniz bizi geliştirir" })}
+                  {lbl({ en: "Your feedback helps us improve", am: "አስተያየቶ እናሻሽለን", om: "Yaadi kee nu gargaara" })}
                 </p>
               </div>
               <button onClick={handleClose}
@@ -577,12 +579,12 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                   <div className="space-y-1">
                     <p className="text-xl font-bold text-[#1B2A4A]">
                       {isPositive
-                        ? lbl({ en: "Thank you! 🙏", am: "እናመሰግናለን!", tr: "Teşekkürler! 🙏" })
-                        : lbl({ en: "We hear you! 🙏", am: "እናመሰግናለን!", tr: "Duyuyoruz! 🙏" })
+                        ? lbl({ en: "Thank you! 🙏", am: "እናመሰግናለን!", om: "Galatoomi! 🙏" })
+                        : lbl({ en: "We hear you! 🙏", am: "እናመሰግናለን!", om: "Dhagahamte! 🙏" })
                       }
                     </p>
                     <p className="text-xs text-stone-400 font-medium">
-                      {lbl({ en: "Feedback received", am: "አስተያየትዎ ደርሶናል", tr: "Geri bildirim alındı" })}
+                      {lbl({ en: "Feedback received", am: "አስተያየትዎ ደርሶናል", om: "Yaadi kee nu gahe" })}
                     </p>
                   </div>
                   <p className="text-sm text-stone-500 leading-relaxed max-w-xs">
@@ -590,12 +592,12 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                       ? lbl({
                           en: "We're glad you enjoyed it. We always look forward to welcoming you! ❤️",
                           am: "በጣም እናመሰግናለን! 🙏\nበአገልግሎታችን እንደተደሰቱ ተስፋ እናደርጋለን። ሁል ጊዜ እንጠብቃችኋለን! ❤️",
-                          tr: "Memnun kaldığınıza sevindik. Sizi her zaman bekliyoruz! ❤️",
+                          om: "Gammaddan jirra! Yeroo hundaa si simachuuf eegna! ❤️",
                         })
                       : lbl({
                           en: "Your feedback helps us improve. We'll work hard to make it better! 🤝",
                           am: "ስላልተመቸዎት አዝነናል። በተሻለ አገልግሎት ለመጠበቅ ራሳችንን እናሻሽላለን! 🤝",
-                          tr: "Geri bildiriminiz bizi geliştiriyor. Daha iyi olmak için çalışacağız! 🤝",
+                          om: "Yaadi kee nu gargaara. Siif gaarii taasisuuf tattaafanna! 🤝",
                         })
                     }
                   </p>
@@ -606,7 +608,7 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                 {/* Mood selector */}
                 <div>
                   <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-3">
-                    {lbl({ en: "How was your experience?", am: "አስተያየት ይስጡ", tr: "Deneyiminiz nasıldı?" })}
+                    {lbl({ en: "How was your experience?", am: "አስተያየት ይስጡ", om: "Muuxannoon kee akkam ture?" })}
                   </p>
                   <div className="flex gap-2 justify-between">
                     {MOODS.map((m, i) => (
@@ -627,7 +629,7 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                 {/* Star rating */}
                 <div>
                   <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-2">
-                    {lbl({ en: "Rate the food", am: "ለምግቡ ደረጃ ይስጡ", tr: "Yemeği puanlayın" })}
+                    {lbl({ en: "Rate the food", am: "ለምግቡ ደረጃ ይስጡ", om: "Nyaata sadarkaa itti kenni" })}
                   </p>
                   <div className="flex gap-2">
                     {[1, 2, 3, 4, 5].map(s => (
@@ -652,14 +654,14 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                 {/* Comment */}
                 <div>
                   <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-2">
-                    {lbl({ en: "Additional comments", am: "ተጨማሪ አስተያየት ካላችሁ", tr: "Ek yorumlar" })}
+                    {lbl({ en: "Additional comments", am: "ተጨማሪ አስተያየት ካላችሁ", om: "Yaada dabalataa" })}
                   </p>
                   <textarea
                     value={comment} onChange={e => setComment(e.target.value)} rows={3}
                     placeholder={lbl({
                       en: "Tell us what you loved or what we can improve…",
                       am: "ምን ማሻሻል እንዳለብን ይንገሩን…",
-                      tr: "Neyi sevdiğinizi veya neyi geliştirebileceğimizi yazın…",
+                      om: "Maal jaalattu fi maal fooyyefnu nuuf himi…",
                     })}
                     className="w-full bg-stone-50 border border-stone-200 focus:border-[#C1440E] rounded-2xl px-4 py-3 text-sm text-stone-700 resize-none outline-none transition-colors placeholder:text-stone-400"
                   />
@@ -676,10 +678,10 @@ function ReviewModal({ open, onClose, tableId, lang }: {
                   )}>
                   {status === "sending" ? (
                     <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    {lbl({ en: "Sending…", am: "በመላክ ላይ…", tr: "Gönderiliyor…" })}</>
+                    {lbl({ en: "Sending…", am: "በመላክ ላይ…", om: "Ergaa jira…" })}</>
                   ) : (
                     <><Send className="w-4 h-4" />
-                    {lbl({ en: "Send Review", am: "አስተያየት ላክ", tr: "Yorum Gönder" })}</>
+                    {lbl({ en: "Send Review", am: "አስተያየት ላክ", om: "Yaada Ergi" })}</>
                   )}
                 </button>
               </div>
@@ -693,7 +695,7 @@ function ReviewModal({ open, onClose, tableId, lang }: {
 
 function MenuContent({ tableId }: { tableId: string }) {
   const [lang, setLang] = useState<Lang>(() => {
-    try { const s = localStorage.getItem("menu_lang") as Lang; return (s === "en" || s === "am") ? s : "am"; } catch { return "am"; }
+    try { const s = localStorage.getItem("menu_lang") as Lang; return (s === "en" || s === "am" || s === "om") ? s : "am"; } catch { return "am"; }
   });
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedItem, setSelectedItem]     = useState<MenuItem | null>(null);
@@ -773,7 +775,7 @@ function MenuContent({ tableId }: { tableId: string }) {
   const cartCount = useMemo(() => Array.from(cart.values()).reduce((s, ci) => s + ci.qty, 0), [cart]);
 
   const allTabs = useMemo(
-    () => [{ id: "all", name: { en: "All", am: "ሁሉም" }, order: 0 } as Category, ...categories],
+    () => [{ id: "all", name: { en: "All", am: "ሁሉም", om: "Hunda" }, order: 0 } as Category, ...categories],
     [categories],
   );
 
@@ -799,10 +801,10 @@ function MenuContent({ tableId }: { tableId: string }) {
   );
 
   const isFiltered = sortOrder !== "default";
-  const SORT_OPTIONS: { key: "default" | "asc" | "desc"; labelEn: string; labelAm: string; icon: React.ReactNode }[] = [
-    { key: "default", labelEn: "Default order",     labelAm: "ሁሉንም አሳይ", icon: <ArrowUpDown  className="w-4 h-4" /> },
-    { key: "asc",     labelEn: "Price: Low → High", labelAm: "ዋጋ: ዝቅ → ከፍ",  icon: <TrendingUp   className="w-4 h-4" /> },
-    { key: "desc",    labelEn: "Price: High → Low", labelAm: "ዋጋ: ከፍ → ዝቅ",  icon: <TrendingDown className="w-4 h-4" /> },
+  const SORT_OPTIONS: { key: "default" | "asc" | "desc"; labelEn: string; labelAm: string; labelOm: string; icon: React.ReactNode }[] = [
+    { key: "default", labelEn: "Default order",     labelAm: "ሁሉንም አሳይ",   labelOm: "Tartiiba Default",  icon: <ArrowUpDown  className="w-4 h-4" /> },
+    { key: "asc",     labelEn: "Price: Low → High", labelAm: "ዋጋ: ዝቅ → ከፍ", labelOm: "Gatii: Gad → Ol",   icon: <TrendingUp   className="w-4 h-4" /> },
+    { key: "desc",    labelEn: "Price: High → Low", labelAm: "ዋጋ: ከፍ → ዝቅ", labelOm: "Gatii: Ol → Gad",   icon: <TrendingDown className="w-4 h-4" /> },
   ];
 
   return (
@@ -849,8 +851,8 @@ function MenuContent({ tableId }: { tableId: string }) {
               onClick={() => setLangMenuOpen(o => !o)}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-xs font-bold text-white transition-colors backdrop-blur-sm whitespace-nowrap"
             >
-              <span className="text-base leading-none">{lang === "en" ? "🇬🇧" : "🇪🇹"}</span>
-              <span>{lang === "en" ? "EN" : "አማ"}</span>
+              <span className="text-base leading-none">{lang === "en" ? "🇬🇧" : lang === "am" ? "🇪🇹" : "🇴🇲"}</span>
+              <span>{lang === "en" ? "EN" : lang === "am" ? "አማ" : "OM"}</span>
               <span className="text-white/60 text-[10px]">▾</span>
             </button>
             {langMenuOpen && (
@@ -860,6 +862,7 @@ function MenuContent({ tableId }: { tableId: string }) {
                   {([
                     { code: "en" as Lang, flag: "🇬🇧", label: "English" },
                     { code: "am" as Lang, flag: "🇪🇹", label: "አማርኛ" },
+                    { code: "om" as Lang, flag: "🇪🇹", label: "Afaan Oromoo" },
                   ]).map(({ code, flag, label }) => (
                     <button key={code}
                       onClick={() => { setLang(code); setLangMenuOpen(false); try { localStorage.setItem("menu_lang", code); } catch {} }}
@@ -923,7 +926,7 @@ function MenuContent({ tableId }: { tableId: string }) {
                   <div className="fixed inset-0 z-40" onClick={() => setFilterOpen(false)} />
                   <div className="absolute right-0 top-12 z-50 bg-card border border-border/60 rounded-2xl shadow-xl overflow-hidden w-52 py-1.5">
                     <p className="px-4 pt-1 pb-2 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
-                      {lang === "en" ? "Sort by price" : "በዋጋ ደርድር"}
+                      {lang === "en" ? "Sort by price" : lang === "am" ? "በዋጋ ደርድር" : "Gatiin Tartiibsi"}
                     </p>
                     {SORT_OPTIONS.map(opt => (
                       <button key={opt.key} onClick={() => { setSortOrder(opt.key); setFilterOpen(false); }}
@@ -932,7 +935,7 @@ function MenuContent({ tableId }: { tableId: string }) {
                           sortOrder === opt.key ? "bg-primary/10 text-primary font-semibold" : "text-foreground hover:bg-secondary/60"
                         )}>
                         <span className={sortOrder === opt.key ? "text-primary" : "text-muted-foreground"}>{opt.icon}</span>
-                        {lang === "en" ? opt.labelEn : opt.labelAm}
+                        {lang === "en" ? opt.labelEn : lang === "am" ? opt.labelAm : opt.labelOm}
                         {sortOrder === opt.key && <span className="ml-auto text-primary text-xs font-bold">✓</span>}
                       </button>
                     ))}
@@ -956,7 +959,7 @@ function MenuContent({ tableId }: { tableId: string }) {
             <button onClick={() => setSearchQuery("")}
               className="mt-1 px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-sm shadow-primary/30 active:scale-95 transition-transform">
               <X className="inline w-3.5 h-3.5 mr-1.5 -mt-0.5" />
-              {lang === "en" ? "Clear search" : "ፍለጋ አጽዳ"}
+              {lang === "en" ? "Clear search" : lang === "am" ? "ፍለጋ አጽዳ" : "Barbaaduu Haqi"}
             </button>
           </div>
         )}

@@ -9,54 +9,54 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useInterval } from "@/hooks/use-interval";
 import { useLocation } from "wouter";
 
-type WLang = "en" | "am";
+type WLang = "en" | "am" | "om";
 
 const W: Record<string, Record<WLang, string>> = {
-  title:         { en: "Waiter Panel",              am: "አስተናጋጅ ፓነል"              },
-  pinLabel:      { en: "Enter your PIN",             am: "PIN ያስገቡ"                },
-  loginBtn:      { en: "Login →",                   am: "ግባ →"                    },
-  wrongPin:      { en: "Wrong PIN. Try again.",      am: "ስህተት PIN። እንደገና ሞክሩ።"  },
-  back:          { en: "← Back",                    am: "← ተመለስ"                 },
-  calls:         { en: "Calls",                     am: "ጥሪዎች"                   },
-  orders:        { en: "Orders",                    am: "ትዕዛዞች"                  },
-  active:        { en: "active",                    am: "ንቁ"                      },
-  noCalls:       { en: "No pending calls",          am: "ምንም ጥሪ የለም"              },
-  noCallsSub:    { en: "Table calls appear here",   am: "የጠረጴዛ ጥሪዎች እዚህ ይታያሉ"  },
-  noOrders:      { en: "No active orders",          am: "ምንም ትዕዛዝ የለም"           },
-  noOrdersSub:   { en: "New orders appear here",    am: "አዲስ ትዕዛዞች እዚህ ይታያሉ"   },
-  table:         { en: "Table",                     am: "ጠረጴዛ"                    },
-  calling:       { en: "Calling",                   am: "እየጠሩ"                    },
-  calledTimes:   { en: "×",                        am: "ጊዜ"                      },
-  arrived:       { en: "Arrived ✓",                am: "ደረስኩ ✓"                  },
-  logout:        { en: "Logout",                    am: "ውጣ"                      },
-  statusPending:   { en: "🟡 Yeni Sipariş",          am: "🟡 አዲስ ትዕዛዝ"             },
-  statusPreparing: { en: "👨‍🍳 Hazırlanıyor",          am: "👨‍🍳 እየተዘጋጀ"                },
-  statusReady:     { en: "🚚 Yolda",                 am: "🚚 በመንገድ ላይ"             },
-  statusDelivered: { en: "✅ Teslim Edildi",          am: "✅ ተሰጥቷል"                },
-  statusCancelled: { en: "❌ İptal Edildi",           am: "❌ ተሰርዟል"                },
-  markPreparing: { en: "👨‍🍳 Hazırlanıyor'a Al",       am: "👨‍🍳 ወደ ዝግጅት ቀይር"          },
-  markReady:     { en: "🚚 Yolda'ya Al",             am: "🚚 ወደ መንገድ ቀይር"           },
-  markDelivered: { en: "✅ Teslim Et",               am: "✅ አስረክቡ"                 },
-  cancelOrder:   { en: "❌ İptal Et",               am: "❌ ሰርዝ"                   },
-  note:          { en: "Note",                      am: "ማስታወሻ"                  },
-  totalPrice:    { en: "Total",                     am: "ጠቅላላ"                   },
+  title:         { en: "Waiter Panel",              am: "አስተናጋጅ ፓነል",              om: "Panala Qoree Bitaa"        },
+  pinLabel:      { en: "Enter your PIN",             am: "PIN ያስገቡ",                om: "PIN kee galchi"            },
+  loginBtn:      { en: "Login →",                   am: "ግባ →",                    om: "Seeni →"                   },
+  wrongPin:      { en: "Wrong PIN. Try again.",      am: "ስህተት PIN። እንደገና ሞክሩ።",  om: "PIN dogoggoraa. Irra deebi'i." },
+  back:          { en: "← Back",                    am: "← ተመለስ",                 om: "← Deebi'i"                 },
+  calls:         { en: "Calls",                     am: "ጥሪዎች",                   om: "Waamicha"                  },
+  orders:        { en: "Orders",                    am: "ትዕዛዞች",                  om: "Ajajawwan"                 },
+  active:        { en: "active",                    am: "ንቁ",                      om: "socho'aa"                  },
+  noCalls:       { en: "No pending calls",          am: "ምንም ጥሪ የለም",              om: "Waamicha hin jiru"         },
+  noCallsSub:    { en: "Table calls appear here",   am: "የጠረጴዛ ጥሪዎች እዚህ ይታያሉ",  om: "Waamichwaan asitti mul'ata" },
+  noOrders:      { en: "No active orders",          am: "ምንም ትዕዛዝ የለም",           om: "Ajajni socho'aa hin jiru"  },
+  noOrdersSub:   { en: "New orders appear here",    am: "አዲስ ትዕዛዞች እዚህ ይታያሉ",   om: "Ajajawwan haaraa asitti mul'ata" },
+  table:         { en: "Table",                     am: "ጠረጴዛ",                    om: "Teessuma"                  },
+  calling:       { en: "Calling",                   am: "እየጠሩ",                    om: "Waamaa jira"               },
+  calledTimes:   { en: "×",                        am: "ጊዜ",                      om: "×"                         },
+  arrived:       { en: "Arrived ✓",                am: "ደረስኩ ✓",                  om: "Dhufne ✓"                  },
+  logout:        { en: "Logout",                    am: "ውጣ",                      om: "Ba'i"                      },
+  statusPending:   { en: "🟡 New Order",             am: "🟡 አዲስ ትዕዛዝ",             om: "🟡 Ajaja Haaraa"            },
+  statusPreparing: { en: "👨‍🍳 Preparing",            am: "👨‍🍳 እየተዘጋጀ",                om: "👨‍🍳 Qophaa'aa jira"          },
+  statusReady:     { en: "🚚 On the way",            am: "🚚 በመንገድ ላይ",             om: "🚚 Karaa jira"              },
+  statusDelivered: { en: "✅ Delivered",             am: "✅ ተሰጥቷል",                om: "✅ Kennameera"              },
+  statusCancelled: { en: "❌ Cancelled",             am: "❌ ተሰርዟል",                om: "❌ Haqameera"               },
+  markPreparing: { en: "👨‍🍳 Start Preparing",        am: "👨‍🍳 ወደ ዝግጅት ቀይር",          om: "👨‍🍳 Qopheessuu Jalqabi"     },
+  markReady:     { en: "🚚 Mark On the way",         am: "🚚 ወደ መንገድ ቀይር",           om: "🚚 Karaa Olkaa'i"           },
+  markDelivered: { en: "✅ Mark Delivered",          am: "✅ አስረክቡ",                 om: "✅ Kenniif"                 },
+  cancelOrder:   { en: "❌ Cancel",                  am: "❌ ሰርዝ",                   om: "❌ Haquu"                   },
+  note:          { en: "Note",                      am: "ማስታወሻ",                  om: "Yaadaannoo"                },
+  totalPrice:    { en: "Total",                     am: "ጠቅላላ",                   om: "Walii Gala"                },
 };
 const wt = (key: string, lang: WLang) => W[key]?.[lang] ?? key;
 
 type OrderStatus = "pending" | "preparing" | "ready" | "delivered" | "cancelled";
-interface LangMap { en: string; am: string; }
+interface LangMap { en: string; am: string; om?: string; }
 interface OrderItem { menuItemId: string; name: LangMap; price: number; quantity: number; }
 interface Order {
   id: string; tableId: string; tableNumber: number;
   items: OrderItem[]; status: OrderStatus; createdAt: number; note?: string;
 }
 
-const STATUS_CONFIG: Record<OrderStatus, { color: string; bg: string; border: string; accent: string; icon: React.ReactNode; label: string; desc: string }> = {
-  pending:   { color: "text-amber-700",  bg: "bg-amber-50",   border: "border-amber-200",  accent: "#f59e0b", icon: <Bell className="w-3.5 h-3.5" />,      label: "🟡 Yeni Sipariş",  desc: "Müşteri siparişi verdi. Onay bekliyor."         },
-  preparing: { color: "text-blue-700",   bg: "bg-blue-50",    border: "border-blue-200",   accent: "#3b82f6", icon: <ChefHat className="w-3.5 h-3.5" />,    label: "👨‍🍳 Hazırlanıyor", desc: "Sipariş mutfakta hazırlanıyor."                 },
-  ready:     { color: "text-green-700",  bg: "bg-green-50",   border: "border-green-200",  accent: "#22c55e", icon: <Truck className="w-3.5 h-3.5" />,      label: "🚚 Yolda",         desc: "Sipariş müşteriye götürülüyor."                },
-  delivered: { color: "text-slate-500",  bg: "bg-slate-50",   border: "border-slate-200",  accent: "#94a3b8", icon: <Package className="w-3.5 h-3.5" />,    label: "✅ Teslim Edildi", desc: "Sipariş başarıyla teslim edildi."               },
-  cancelled: { color: "text-red-600",    bg: "bg-red-50",     border: "border-red-200",    accent: "#ef4444", icon: <AlertCircle className="w-3.5 h-3.5" />, label: "❌ İptal Edildi",  desc: "Sipariş iptal edildi."                         },
+const STATUS_CONFIG: Record<OrderStatus, { color: string; bg: string; border: string; accent: string; icon: React.ReactNode }> = {
+  pending:   { color: "text-amber-700",  bg: "bg-amber-50",   border: "border-amber-200",  accent: "#f59e0b", icon: <Bell className="w-3.5 h-3.5" />      },
+  preparing: { color: "text-blue-700",   bg: "bg-blue-50",    border: "border-blue-200",   accent: "#3b82f6", icon: <ChefHat className="w-3.5 h-3.5" />   },
+  ready:     { color: "text-green-700",  bg: "bg-green-50",   border: "border-green-200",  accent: "#22c55e", icon: <Truck className="w-3.5 h-3.5" />     },
+  delivered: { color: "text-slate-500",  bg: "bg-slate-50",   border: "border-slate-200",  accent: "#94a3b8", icon: <Package className="w-3.5 h-3.5" />   },
+  cancelled: { color: "text-red-600",    bg: "bg-red-50",     border: "border-red-200",    accent: "#ef4444", icon: <AlertCircle className="w-3.5 h-3.5" />},
 };
 
 const STEPS: OrderStatus[] = ["pending", "preparing", "ready", "delivered"];
@@ -105,10 +105,10 @@ export default function WaiterPage() {
   const [loading, setLoading]   = useState(false);
   const [, navigate]            = useLocation();
   const [lang, setLang]         = useState<WLang>(() => {
-    try { const s = localStorage.getItem("staff_lang") as WLang; return (s === "en" || s === "am") ? s : "en"; } catch { return "en"; }
+    try { const s = localStorage.getItem("staff_lang") as WLang; return (s === "en" || s === "am" || s === "om") ? s : "en"; } catch { return "en"; }
   });
   const toggleLang = () => {
-    const next: WLang = lang === "en" ? "am" : "en";
+    const next: WLang = lang === "en" ? "am" : lang === "am" ? "om" : "en";
     setLang(next); try { localStorage.setItem("staff_lang", next); } catch {}
   };
   const handleLogin = async (e: React.FormEvent) => {
@@ -135,7 +135,7 @@ export default function WaiterPage() {
         </div>
         <button onClick={toggleLang}
           className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-600 shadow-sm touch-manipulation">
-          <Globe className="w-3.5 h-3.5" />{lang === "en" ? "🇬🇧 EN" : "🇪🇹 AM"}
+          <Globe className="w-3.5 h-3.5" />{lang === "en" ? "🇬🇧 EN" : lang === "am" ? "🇪🇹 AM" : "🇪🇹 OM"}
         </button>
         <motion.div initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3 }} className="relative w-full max-w-sm">
@@ -163,7 +163,7 @@ export default function WaiterPage() {
                 <button type="submit" disabled={!pin || loading}
                   className="w-full bg-[#1B2A4A] hover:bg-[#243760] text-white font-bold py-4 rounded-2xl transition-colors disabled:opacity-30 text-sm touch-manipulation flex items-center justify-center gap-2">
                   {loading
-                    ? <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />{lang === "en" ? "Verifying…" : "እያረጋገጡ…"}</>
+                    ? <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />{lang === "en" ? "Verifying…" : lang === "am" ? "እያረጋገጡ…" : "Mirkaneessaa jira…"}</>
                     : wt("loginBtn", lang)}
                 </button>
               </form>
@@ -270,7 +270,7 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
               <Wifi className="w-3 h-3" />
             </div>
             <button onClick={toggleLang} className="text-white/40 hover:text-white p-2.5 rounded-xl text-xs font-bold touch-manipulation">
-              {lang === "en" ? "አማ" : "EN"}
+              {lang === "en" ? "አማ" : lang === "am" ? "OM" : "EN"}
             </button>
             <button onClick={() => setMuted(m => !m)}
               className={cn("p-2.5 rounded-xl touch-manipulation", muted ? "text-red-400" : "text-white/40 hover:text-white")}>
@@ -398,7 +398,11 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
                   const cfg = STATUS_CONFIG[status];
                   const count = activeOrders.filter(o => o.status === status).length;
                   const isActive = filterStatus === status;
-                  const shortLabel = status === "pending" ? "Yeni" : status === "preparing" ? "Hazırlanıyor" : "Yolda";
+                  const shortLabel = status === "pending"
+                    ? (lang === "en" ? "New" : lang === "am" ? "አዲስ" : "Haaraa")
+                    : status === "preparing"
+                    ? (lang === "en" ? "Preparing" : lang === "am" ? "እየተዘጋጀ" : "Qopheessaa")
+                    : (lang === "en" ? "On Way" : lang === "am" ? "በመንገድ" : "Karatti");
                   return (
                     <button key={status}
                       onClick={() => setFilterStatus(isActive ? null : status)}
@@ -444,7 +448,7 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
                 if (!hasAny) return (
                   <div className="bg-white border border-stone-200 rounded-2xl p-10 flex flex-col items-center text-center">
                     <ClipboardList className="w-8 h-8 text-stone-300 mb-3 opacity-50" />
-                    <p className="text-stone-500 font-semibold text-sm">Bu durumda sipariş yok</p>
+                    <p className="text-stone-500 font-semibold text-sm">{wt("noOrders", lang)}</p>
                   </div>
                 );
                 return (
@@ -462,7 +466,7 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
                         {!filterStatus && (
                           <div className={cn("flex items-center gap-2 px-1 mb-2")}>
                             <span className={cn("flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border", groupCfg.color, groupCfg.bg, groupCfg.border)}>
-                              {groupCfg.icon} {groupCfg.label}
+                              {groupCfg.icon} {wt(`status${status.charAt(0).toUpperCase()}${status.slice(1)}`, lang)}
                             </span>
                             <span className="text-xs text-stone-400 font-medium">{group.length}</span>
                             <div className="flex-1 h-px bg-stone-200" />
@@ -489,10 +493,10 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <p className="font-bold text-[#1B2A4A] text-sm">{wt("table", lang)} {order.tableNumber || "?"}</p>
-                                      <p className="text-stone-400 text-xs">{itemCount} {lang === "en" ? "ürün" : "ምርት"} · {timeAgo(order.createdAt)}</p>
+                                      <p className="text-stone-400 text-xs">{itemCount} {lang === "en" ? "item" : lang === "am" ? "ምርት" : "wanta"} · {timeAgo(order.createdAt)}</p>
                                     </div>
                                     <span className={cn("flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full border flex-shrink-0", groupCfg.color, groupCfg.bg, groupCfg.border)}>
-                                      {groupCfg.icon}&nbsp;{groupCfg.label.replace(/^\S+\s/, "")}
+                                      {groupCfg.icon}&nbsp;{wt(`status${order.status.charAt(0).toUpperCase()}${order.status.slice(1)}`, lang)}
                                     </span>
                                   </div>
 
@@ -505,7 +509,13 @@ function WaiterDashboard({ lang, toggleLang, onLogout }: { lang: WLang; toggleLa
                                         const isCompleted = idx < currentIdx;
                                         const isCurrent = step === order.status;
                                         const sCfg = STATUS_CONFIG[step];
-                                        const shortLabel = step === "pending" ? "Yeni" : step === "preparing" ? "Hazırlanıyor" : step === "ready" ? "Yolda" : "Teslim";
+                                        const shortLabel = step === "pending"
+                                          ? (lang === "en" ? "New" : lang === "am" ? "አዲስ" : "Haaraa")
+                                          : step === "preparing"
+                                          ? (lang === "en" ? "Prep" : lang === "am" ? "እዘጋጅ" : "Qoph.")
+                                          : step === "ready"
+                                          ? (lang === "en" ? "Ready" : lang === "am" ? "ዝግጁ" : "Qophe'e")
+                                          : (lang === "en" ? "Done" : lang === "am" ? "ተፈጸመ" : "Xumurame");
                                         return (
                                           <React.Fragment key={step}>
                                             <div className="flex flex-col items-center gap-1 flex-shrink-0">

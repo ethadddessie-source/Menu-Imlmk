@@ -20,113 +20,113 @@ import { QRCodeCanvas } from "qrcode.react";
 const API_BASE = "/api";
 
 type Tab = "dashboard" | "menu" | "categories" | "tables" | "reviews" | "settings";
-type Lang = "en" | "am";
-type AdminLang = "en" | "am";
+type Lang = "en" | "am" | "om";
+type AdminLang = "en" | "am" | "om";
 
 const T: Record<string, Record<AdminLang, string>> = {
-  loginTitle:        { en: "Admin Login",                        am: "አስተዳዳሪ መግቢያ"              },
-  loginSub:          { en: "Enter your admin PIN",               am: "የአስተዳዳሪ PIN ያስገቡ"         },
-  loginBtn:          { en: "Login →",                            am: "ግባ →"                     },
-  verifying:         { en: "Signing in...",                      am: "እየገባ..."                  },
-  wrongPin:          { en: "Invalid email or password.",         am: "ኢሜል ወይም የይለፍ ቃል ስህተት።"  },
-  emailLabel:        { en: "Email",                              am: "ኢሜል"                     },
-  passwordLabel:     { en: "Password",                           am: "የይለፍ ቃል"                 },
-  backHome:          { en: "← Back to Home",                    am: "← ወደ ዋና ገጽ"              },
-  logout:            { en: "Logout",                             am: "ውጣ"                       },
-  dashboard:         { en: "Dashboard",                          am: "ዳሽቦርድ"                   },
-  menuMgmt:          { en: "Menu Management",                    am: "ሜኑ አስተዳደር"               },
-  categories:        { en: "Categories",                         am: "ምድቦች"                    },
-  tableMgmt:         { en: "Table Management",                   am: "ጠረጴዛ አስተዳደር"             },
-  menuShort:         { en: "Menu",                               am: "ሜኑ"                      },
-  tablesShort:       { en: "Tables",                             am: "ጠረጴዛዎች"                 },
-  totalItems:        { en: "Total Items",                        am: "ጠቅላላ ምርቶች"              },
-  occupiedTbl:       { en: "Occupied Tables",                    am: "ተያዙ ጠረጴዛዎች"              },
-  quickActions:      { en: "Quick Actions",                      am: "ፈጣን ድርጊቶች"              },
-  addMenuItem:       { en: "Add Menu Item",                      am: "ሜኑ ምርት ጨምር"             },
-  addTable:          { en: "Add Table",                          am: "ጠረጴዛ ጨምር"               },
-  all:               { en: "All",                                am: "ሁሉም"                     },
-  hidden:            { en: "Hidden",                             am: "የተደበቀ"                   },
-  searchItems:       { en: "Search items…",                      am: "ምርቶች ፈልግ…"               },
-  addItem:           { en: "Add Item",                           am: "ምርት ጨምር"                },
-  add:               { en: "Add",                                am: "ጨምር"                     },
-  noItems:           { en: "No items found",                     am: "ምንም ምርት አልተገኘም"         },
-  noDesc:            { en: "No description",                     am: "መግለጫ የለም"               },
-  show:              { en: "Show",                               am: "አሳይ"                     },
-  hide:              { en: "Hide",                               am: "ደብቅ"                     },
-  edit:              { en: "Edit",                               am: "አርትዕ"                   },
-  delete:            { en: "Delete",                             am: "ሰርዝ"                    },
-  editItem:          { en: "Edit Item",                          am: "ምርት አርትዕ"               },
-  newItem:           { en: "New Item",                           am: "አዲስ ምርት"               },
-  photo:             { en: "Photo",                              am: "ፎቶ"                     },
-  uploading:         { en: "Uploading…",                         am: "እየጫነ..."                 },
-  selectPhoto:       { en: "Select photo",                       am: "ፎቶ ምረጥ"                },
-  uploadFailed:      { en: "Upload failed. Try again.",          am: "ጭነት አልተሳካም። እንደገና ሞክር።" },
-  orPasteUrl:        { en: "or paste URL…",                      am: "ወይም URL ለጥፍ…"           },
-  price:             { en: "Price (Br)",                         am: "ዋጋ (Br)"                },
-  category:          { en: "Category",                           am: "ምድብ"                    },
-  nameDesc:          { en: "Name & Description",                 am: "ስም እና መግለጫ"             },
-  itemName:          { en: "ITEM NAME",                          am: "የምርት ስም"               },
-  description:       { en: "DESCRIPTION",                        am: "መግለጫ"                  },
-  requiredField:     { en: "Required field…",                    am: "አስፈላጊ መስክ…"             },
-  cancel:            { en: "Cancel",                             am: "ሰርዝ"                    },
-  saving:            { en: "Saving...",                          am: "እያስቀምጡ..."              },
-  save:              { en: "Save",                               am: "አስቀምጥ"                 },
-  changePhoto:       { en: "Change",                             am: "ቀይር"                   },
-  noCats:            { en: "No categories yet",                  am: "ምንም ምድብ የለም"           },
-  addFirstCat:       { en: "+ Add first category",              am: "+ የመጀመሪያ ምድብ ጨምር"      },
-  addCat:            { en: "Add Category",                       am: "ምድብ ጨምር"               },
-  editCatTitle:      { en: "Edit Category",                      am: "ምድብ አርትዕ"              },
-  newCat:            { en: "New Category",                       am: "አዲስ ምድብ"              },
-  tableCount:        { en: "tables registered",                  am: "ጠረጴዛዎች ተመዝግቧል"        },
-  newTable:          { en: "New Table",                          am: "አዲስ ጠረጴዛ"             },
-  location:          { en: "Location",                           am: "ቦታ"                    },
-  optional:          { en: "(optional)",                         am: "(አማራጭ)"               },
-  locPlaceholder:    { en: "E.g: Garden, Window, Indoor...",     am: "ምሳሌ: አትክልት፣ መስኮት፣ ውስጥ..." },
-  adding:            { en: "Adding...",                          am: "እየጨመረ..."               },
-  noTables:          { en: "No tables yet",                      am: "ምንም ጠረጴዛ የለም"         },
-  noTablesSub:       { en: "Click \"Add Table\" above",          am: "ላይ ያለውን \"ጠረጴዛ ጨምር\" ይጫኑ" },
-  table:             { en: "Table",                              am: "ጠረጴዛ"                  },
-  downloadQr:        { en: "Download QR",                        am: "QR አውርድ"               },
-  stAvailable:       { en: "Available",                          am: "ነጻ"                    },
-  stOccupied:        { en: "Occupied",                           am: "ተያዟል"                  },
-  stReserved:        { en: "Reserved",                           am: "ተጠብቋል"                 },
-  confirmDelItem:    { en: "Delete this item?",                  am: "ይህን ምርት ሰርዝ?"          },
-  confirmDelCat:     { en: "Delete this category?",              am: "ይህን ምድብ ሰርዝ?"          },
-  confirmDelTable:   { en: "Delete this table?",                 am: "ይህን ጠረጴዛ ሰርዝ?"         },
-  catLabel:          { en: "Categories",                         am: "ምድቦች"                  },
-  catCountLabel:     { en: "categories",                         am: "ምድቦች"                  },
-  settings:          { en: "Settings",                           am: "ቅንብሮች"                 },
-  pinSecurity:       { en: "PIN Security",                       am: "PIN ደህንነት"              },
-  adminPinLabel:     { en: "Admin PIN",                          am: "አስተዳዳሪ PIN"             },
-  waiterPinLabel:    { en: "Waiter PIN",                         am: "አስተናጋጅ PIN"            },
-  currentPin:        { en: "Current PIN",                        am: "አሁን ያለ PIN"             },
-  newPin:            { en: "New PIN",                            am: "አዲስ PIN"               },
-  confirmNewPin:     { en: "Confirm New PIN",                    am: "አዲስ PIN ያረጋግጡ"         },
-  changePin:         { en: "Change PIN",                         am: "PIN ቀይር"               },
-  pinChanged:        { en: "PIN updated successfully!",          am: "PIN በተሳካ ሁኔታ ተቀይሯል!"  },
-  pinMismatch:       { en: "New PINs do not match.",             am: "አዲስ PINs አይዛመዱም።"      },
-  pinWrong:          { en: "Current PIN is incorrect.",          am: "አሁን ያለ PIN ትክክል አይደለም።"},
-  pinMinLen:         { en: "PIN must be at least 4 digits.",     am: "PIN ቢያንስ 4 ቁጥሮች ሊሆን ይገባዋል።"},
-  changing:          { en: "Saving…",                            am: "እያስቀምጡ..."              },
-  logoSection:       { en: "Restaurant Logo",                    am: "የሬስቶራንት አርማ"            },
-  logoDesc:          { en: "Shown in the menu header on every table",am: "በሁሉም ጠረጴዛ ሜኑ ርዕስ ላይ ይታያል"},
-  uploadLogo:        { en: "Upload Logo",                        am: "አርማ ጫን"                },
-  changeLogo:        { en: "Change Logo",                        am: "አርማ ቀይር"               },
-  removeLogo:        { en: "Remove Logo",                        am: "አርማ አስወግድ"             },
-  logoUpdated:       { en: "Logo updated!",                      am: "አርማ ተቀይሯል!"            },
-  logoRemoved:       { en: "Logo removed.",                      am: "አርማ ተወግዷል።"            },
-  logoFailed:        { en: "Upload failed. Try again.",          am: "ጭነት አልተሳካም። እንደገና ሞክር።" },
-  noLogo:            { en: "No logo set",                        am: "አርማ አልተቀናጀም"           },
-  reviews:           { en: "Reviews",                            am: "አስተያየቶች"                },
-  reviewsMgmt:       { en: "Customer Reviews",                   am: "የደንበኛ አስተያየቶች"          },
-  totalReviews:      { en: "reviews",                            am: "አስተያየቶች"                },
-  avgRating:         { en: "Avg Rating",                         am: "አማካይ ደረጃ"              },
-  noReviews:         { en: "No reviews yet",                     am: "ምንም አስተያየት የለም"        },
-  noReviewsSub:      { en: "Customer reviews will appear here",  am: "የደንበኛ አስተያየቶች እዚህ ይታያሉ" },
-  deleteReview:      { en: "Delete review",                      am: "አስተያየት ሰርዝ"            },
+  loginTitle:        { en: "Admin Login",                        am: "አስተዳዳሪ መግቢያ",              om: "Seensa Bulchiinsaa"              },
+  loginSub:          { en: "Enter your admin PIN",               am: "የአስተዳዳሪ PIN ያስገቡ",         om: "PIN bulchiinsaa kee galchi"       },
+  loginBtn:          { en: "Login →",                            am: "ግባ →",                     om: "Seeni →"                        },
+  verifying:         { en: "Signing in...",                      am: "እየገባ...",                  om: "Seenaa jira..."                 },
+  wrongPin:          { en: "Invalid email or password.",         am: "ኢሜል ወይም የይለፍ ቃል ስህተት።",  om: "Imeelii ykn jecha darbii dogoggoraa." },
+  emailLabel:        { en: "Email",                              am: "ኢሜል",                     om: "Imeelii"                        },
+  passwordLabel:     { en: "Password",                           am: "የይለፍ ቃል",                 om: "Jecha Darbii"                   },
+  backHome:          { en: "← Back to Home",                    am: "← ወደ ዋና ገጽ",              om: "← Mana Deebi'i"                 },
+  logout:            { en: "Logout",                             am: "ውጣ",                       om: "Ba'i"                           },
+  dashboard:         { en: "Dashboard",                          am: "ዳሽቦርድ",                   om: "Daashboordii"                   },
+  menuMgmt:          { en: "Menu Management",                    am: "ሜኑ አስተዳደር",               om: "Bulchiinsa Nyaataa"              },
+  categories:        { en: "Categories",                         am: "ምድቦች",                    om: "Kategori"                       },
+  tableMgmt:         { en: "Table Management",                   am: "ጠረጴዛ አስተዳደር",             om: "Xarabbezota Bulchuu"             },
+  menuShort:         { en: "Menu",                               am: "ሜኑ",                      om: "Menu"                           },
+  tablesShort:       { en: "Tables",                             am: "ጠረጴዛዎች",                 om: "Xarabbezota"                    },
+  totalItems:        { en: "Total Items",                        am: "ጠቅላላ ምርቶች",              om: "Wantoota Walii Gala"             },
+  occupiedTbl:       { en: "Occupied Tables",                    am: "ተያዙ ጠረጴዛዎች",              om: "Xarabbezota Guutame"             },
+  quickActions:      { en: "Quick Actions",                      am: "ፈጣን ድርጊቶች",              om: "Tarkaanfiiwwan Hatattamaa"        },
+  addMenuItem:       { en: "Add Menu Item",                      am: "ሜኑ ምርት ጨምር",             om: "Wanta Nyaataa Dabaluu"           },
+  addTable:          { en: "Add Table",                          am: "ጠረጴዛ ጨምር",               om: "Xarabbeza Dabaluu"               },
+  all:               { en: "All",                                am: "ሁሉም",                     om: "Hunda"                          },
+  hidden:            { en: "Hidden",                             am: "የተደበቀ",                   om: "Dhokate"                        },
+  searchItems:       { en: "Search items…",                      am: "ምርቶች ፈልግ…",               om: "Wantoota barbaadi…"              },
+  addItem:           { en: "Add Item",                           am: "ምርት ጨምር",                om: "Wanta Dabaluu"                  },
+  add:               { en: "Add",                                am: "ጨምር",                     om: "Dabaluu"                        },
+  noItems:           { en: "No items found",                     am: "ምንም ምርት አልተገኘም",         om: "Wanti argame hin jiru"           },
+  noDesc:            { en: "No description",                     am: "መግለጫ የለም",               om: "Ibsa hin jiru"                  },
+  show:              { en: "Show",                               am: "አሳይ",                     om: "Mul'isi"                        },
+  hide:              { en: "Hide",                               am: "ደብቅ",                     om: "Dhoki"                          },
+  edit:              { en: "Edit",                               am: "አርትዕ",                   om: "Gulaali"                        },
+  delete:            { en: "Delete",                             am: "ሰርዝ",                    om: "Haqi"                           },
+  editItem:          { en: "Edit Item",                          am: "ምርት አርትዕ",               om: "Wanta Gulaali"                  },
+  newItem:           { en: "New Item",                           am: "አዲስ ምርት",               om: "Wanta Haaraa"                   },
+  photo:             { en: "Photo",                              am: "ፎቶ",                     om: "Fakkii"                         },
+  uploading:         { en: "Uploading…",                         am: "እየጫነ...",                 om: "Fe'aa jira…"                    },
+  selectPhoto:       { en: "Select photo",                       am: "ፎቶ ምረጥ",                om: "Fakkii Filadhu"                  },
+  uploadFailed:      { en: "Upload failed. Try again.",          am: "ጭነት አልተሳካም። እንደገና ሞክር።", om: "Fe'uun hin milkoofne. Irra deebi'i." },
+  orPasteUrl:        { en: "or paste URL…",                      am: "ወይም URL ለጥፍ…",           om: "ykn URL maxxansi…"               },
+  price:             { en: "Price (Br)",                         am: "ዋጋ (Br)",                om: "Gatii (Br)"                     },
+  category:          { en: "Category",                           am: "ምድብ",                    om: "Kutaa"                          },
+  nameDesc:          { en: "Name & Description",                 am: "ስም እና መግለጫ",             om: "Maqaa fi Ibsa"                  },
+  itemName:          { en: "ITEM NAME",                          am: "የምርት ስም",               om: "MAQAA WANTAA"                   },
+  description:       { en: "DESCRIPTION",                        am: "መግለጫ",                  om: "IBSA"                           },
+  requiredField:     { en: "Required field…",                    am: "አስፈላጊ መስክ…",             om: "Dirree barbaachisaa…"            },
+  cancel:            { en: "Cancel",                             am: "ሰርዝ",                    om: "Dhiisi"                         },
+  saving:            { en: "Saving...",                          am: "እያስቀምጡ...",              om: "Olkaa'aa jira..."               },
+  save:              { en: "Save",                               am: "አስቀምጥ",                 om: "Olkaa'i"                        },
+  changePhoto:       { en: "Change",                             am: "ቀይር",                   om: "Jijjiiri"                       },
+  noCats:            { en: "No categories yet",                  am: "ምንም ምድብ የለም",           om: "Kutaa hin jiru"                 },
+  addFirstCat:       { en: "+ Add first category",              am: "+ የመጀመሪያ ምድብ ጨምር",      om: "+ Kutaa jalqabaa dabaluu"        },
+  addCat:            { en: "Add Category",                       am: "ምድብ ጨምር",               om: "Kutaa Dabaluu"                  },
+  editCatTitle:      { en: "Edit Category",                      am: "ምድብ አርትዕ",              om: "Kutaa Gulaali"                  },
+  newCat:            { en: "New Category",                       am: "አዲስ ምድብ",              om: "Kutaa Haaraa"                   },
+  tableCount:        { en: "tables registered",                  am: "ጠረጴዛዎች ተመዝግቧል",        om: "xarabbezota galmeeffame"         },
+  newTable:          { en: "New Table",                          am: "አዲስ ጠረጴዛ",             om: "Xarabbeza Haaraa"               },
+  location:          { en: "Location",                           am: "ቦታ",                    om: "Bakka"                          },
+  optional:          { en: "(optional)",                         am: "(አማራጭ)",               om: "(dirqama miti)"                 },
+  locPlaceholder:    { en: "E.g: Garden, Window, Indoor...",     am: "ምሳሌ: አትክልት፣ መስኮት፣ ውስጥ...", om: "Fkn: Biqiltuu, Foddaa, Keessaa..." },
+  adding:            { en: "Adding...",                          am: "እየጨመረ...",               om: "Dabalachaa jira..."             },
+  noTables:          { en: "No tables yet",                      am: "ምንም ጠረጴዛ የለም",         om: "Xarabbeza hin jiru"             },
+  noTablesSub:       { en: "Click \"Add Table\" above",          am: "ላይ ያለውን \"ጠረጴዛ ጨምር\" ይጫኑ", om: "Olitti \"Xarabbeza Dabaluu\" tuqi" },
+  table:             { en: "Table",                              am: "ጠረጴዛ",                  om: "Xarabbeza"                      },
+  downloadQr:        { en: "Download QR",                        am: "QR አውርድ",               om: "QR Buusi"                       },
+  stAvailable:       { en: "Available",                          am: "ነጻ",                    om: "Bilisa"                         },
+  stOccupied:        { en: "Occupied",                           am: "ተያዟል",                  om: "Guutameera"                     },
+  stReserved:        { en: "Reserved",                           am: "ተጠብቋል",                 om: "Qabamee jira"                   },
+  confirmDelItem:    { en: "Delete this item?",                  am: "ይህን ምርት ሰርዝ?",          om: "Wanta kana haquu?"              },
+  confirmDelCat:     { en: "Delete this category?",              am: "ይህን ምድብ ሰርዝ?",          om: "Kutaa kana haquu?"              },
+  confirmDelTable:   { en: "Delete this table?",                 am: "ይህን ጠረጴዛ ሰርዝ?"         , om: "Xarabbeza kana haquu?"          },
+  catLabel:          { en: "Categories",                         am: "ምድቦች",                  om: "Kategori"                       },
+  catCountLabel:     { en: "categories",                         am: "ምድቦች",                  om: "kategori"                       },
+  settings:          { en: "Settings",                           am: "ቅንብሮች",                 om: "Qindaa'ina"                     },
+  pinSecurity:       { en: "PIN Security",                       am: "PIN ደህንነት",              om: "Dhimma Nageenyaa PIN"            },
+  adminPinLabel:     { en: "Admin PIN",                          am: "አስተዳዳሪ PIN",             om: "PIN Bulchiinsaa"                 },
+  waiterPinLabel:    { en: "Waiter PIN",                         am: "አስተናጋጅ PIN",            om: "PIN Qoree Bitaa"                 },
+  currentPin:        { en: "Current PIN",                        am: "አሁን ያለ PIN",             om: "PIN Ammaa"                      },
+  newPin:            { en: "New PIN",                            am: "አዲስ PIN",               om: "PIN Haaraa"                     },
+  confirmNewPin:     { en: "Confirm New PIN",                    am: "አዲስ PIN ያረጋግጡ",         om: "PIN Haaraa Mirkaneessi"          },
+  changePin:         { en: "Change PIN",                         am: "PIN ቀይር",               om: "PIN Jijjiiri"                   },
+  pinChanged:        { en: "PIN updated successfully!",          am: "PIN በተሳካ ሁኔታ ተቀይሯል!",  om: "PIN milkaa'inaan haaromfame!"    },
+  pinMismatch:       { en: "New PINs do not match.",             am: "አዲስ PINs አይዛመዱም።",      om: "PIN Haaraan walsimaa miti."      },
+  pinWrong:          { en: "Current PIN is incorrect.",          am: "አሁን ያለ PIN ትክክል አይደለም።",om: "PIN Ammaa sirrii miti."          },
+  pinMinLen:         { en: "PIN must be at least 4 digits.",     am: "PIN ቢያንስ 4 ቁጥሮች ሊሆን ይገባዋል።", om: "PIN xiqqaate lakkoofsa 4 qabaachuu qaba." },
+  changing:          { en: "Saving…",                            am: "እያስቀምጡ...",              om: "Olkaa'aa jira…"                 },
+  logoSection:       { en: "Restaurant Logo",                    am: "የሬስቶራንት አርማ",            om: "Mallattoo Mana Nyaataa"          },
+  logoDesc:          { en: "Shown in the menu header on every table",am: "በሁሉም ጠረጴዛ ሜኑ ርዕስ ላይ ይታያል", om: "Mata-duree nyaataa teessuma hundatti mul'ata" },
+  uploadLogo:        { en: "Upload Logo",                        am: "አርማ ጫን",                om: "Mallattoo Fe'i"                 },
+  changeLogo:        { en: "Change Logo",                        am: "አርማ ቀይር",               om: "Mallattoo Jijjiiri"             },
+  removeLogo:        { en: "Remove Logo",                        am: "አርማ አስወግድ",             om: "Mallattoo Haqi"                 },
+  logoUpdated:       { en: "Logo updated!",                      am: "አርማ ተቀይሯል!",            om: "Mallattoon haaromfame!"         },
+  logoRemoved:       { en: "Logo removed.",                      am: "አርማ ተወግዷል።",            om: "Mallattoon haqame."             },
+  logoFailed:        { en: "Upload failed. Try again.",          am: "ጭነት አልተሳካም። እንደገና ሞክር።", om: "Fe'uun hin milkoofne. Irra deebi'i." },
+  noLogo:            { en: "No logo set",                        am: "አርማ አልተቀናጀም",           om: "Mallattoo hin qabamu"           },
+  reviews:           { en: "Reviews",                            am: "አስተያየቶች",                om: "Yaadawwan"                      },
+  reviewsMgmt:       { en: "Customer Reviews",                   am: "የደንበኛ አስተያየቶች",          om: "Yaadawwan Maamilaa"             },
+  totalReviews:      { en: "reviews",                            am: "አስተያየቶች",                om: "yaadawwan"                      },
+  avgRating:         { en: "Avg Rating",                         am: "አማካይ ደረጃ",              om: "Sadarkaa Giddu-galeessaa"        },
+  noReviews:         { en: "No reviews yet",                     am: "ምንም አስተያየት የለም",        om: "Yaada hin jiru"                 },
+  noReviewsSub:      { en: "Customer reviews will appear here",  am: "የደንበኛ አስተያየቶች እዚህ ይታያሉ", om: "Yaadawwan maamilaa asitti mul'atu" },
+  deleteReview:      { en: "Delete review",                      am: "አስተያየት ሰርዝ",            om: "Yaada Haqi"                     },
 };
 
-interface LangMap { en: string; am: string; }
+interface LangMap { en: string; am: string; om?: string; }
 interface MenuItem { id: string; name: LangMap; description: LangMap; price: number; category: string; image: string; hidden?: boolean; }
 interface Category { id: string; name: LangMap; order: number; }
 interface Table { id: string; number: number; location: string; status: string; activeOrderCount: number; }
@@ -200,7 +200,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [, navigate] = useLocation();
   const [lang, setLang] = useState<AdminLang>(() => {
-    try { const s = localStorage.getItem("admin_lang") as AdminLang; return (s === "en" || s === "am") ? s : "en"; } catch { return "en"; }
+    try { const s = localStorage.getItem("admin_lang") as AdminLang; return (s === "en" || s === "am" || s === "om") ? s : "en"; } catch { return "en"; }
   });
   const updateLang = (l: AdminLang) => { setLang(l); try { localStorage.setItem("admin_lang", l); } catch {} };
 
@@ -228,10 +228,10 @@ export default function AdminPage() {
           <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[#1B2A4A]/5" />
         </div>
         <button
-          onClick={() => updateLang(lang === "en" ? "am" : "en")}
+          onClick={() => updateLang(lang === "en" ? "am" : lang === "am" ? "om" : "en")}
           className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-600 shadow-sm touch-manipulation"
         >
-          {lang === "en" ? "🇬🇧 EN" : "🇪🇹 AM"}
+          {lang === "en" ? "🇬🇧 EN" : lang === "am" ? "🇪🇹 AM" : "🇪🇹 OM"}
         </button>
         <div className="relative w-full max-w-sm">
           <div className="bg-white rounded-3xl shadow-2xl shadow-stone-200/80 overflow-hidden">
@@ -298,12 +298,12 @@ function AdminDashboard({ onLogout, lang, updateLang }: { onLogout: () => void; 
   useEffect(() => { setSidebarOpen(false); }, [activeTab]);
 
   const navItems: { id: Tab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
-    { id: "dashboard",  label: t("dashboard", lang),   shortLabel: lang === "en" ? "Dash" : "ዳሽ",  icon: <LayoutDashboard className="w-[18px] h-[18px]" /> },
-    { id: "menu",       label: t("menuShort", lang),   shortLabel: t("menuShort", lang),             icon: <UtensilsCrossed className="w-[18px] h-[18px]" /> },
-    { id: "categories", label: t("categories", lang),  shortLabel: lang === "en" ? "Cat." : "ምድ.",  icon: <Layers className="w-[18px] h-[18px]" /> },
-    { id: "tables",     label: t("tablesShort", lang), shortLabel: lang === "en" ? "Tbl." : "ጠ.",    icon: <Table2 className="w-[18px] h-[18px]" /> },
-    { id: "reviews",    label: t("reviews", lang),     shortLabel: lang === "en" ? "Rev." : "አስ.",   icon: <Star className="w-[18px] h-[18px]" /> },
-    { id: "settings",   label: t("settings", lang),    shortLabel: lang === "en" ? "Set." : "ቅን.",   icon: <Shield className="w-[18px] h-[18px]" /> },
+    { id: "dashboard",  label: t("dashboard", lang),   shortLabel: lang === "en" ? "Dash" : lang === "am" ? "ዳሽ" : "Daash", icon: <LayoutDashboard className="w-[18px] h-[18px]" /> },
+    { id: "menu",       label: t("menuShort", lang),   shortLabel: t("menuShort", lang),                                         icon: <UtensilsCrossed className="w-[18px] h-[18px]" /> },
+    { id: "categories", label: t("categories", lang),  shortLabel: lang === "en" ? "Cat." : lang === "am" ? "ምድ." : "Kat.",       icon: <Layers className="w-[18px] h-[18px]" /> },
+    { id: "tables",     label: t("tablesShort", lang), shortLabel: lang === "en" ? "Tbl." : lang === "am" ? "ጠ." : "Xar.",        icon: <Table2 className="w-[18px] h-[18px]" /> },
+    { id: "reviews",    label: t("reviews", lang),     shortLabel: lang === "en" ? "Rev." : lang === "am" ? "አስ." : "Yad.",        icon: <Star className="w-[18px] h-[18px]" /> },
+    { id: "settings",   label: t("settings", lang),    shortLabel: lang === "en" ? "Set." : lang === "am" ? "ቅን." : "Qin.",        icon: <Shield className="w-[18px] h-[18px]" /> },
   ];
 
   const titles: Record<Tab, string> = {
@@ -365,11 +365,11 @@ function AdminDashboard({ onLogout, lang, updateLang }: { onLogout: () => void; 
         <div className="px-3 py-3 flex-shrink-0"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
           <button
-            onClick={() => updateLang(lang === "en" ? "am" : "en")}
+            onClick={() => updateLang(lang === "en" ? "am" : lang === "am" ? "om" : "en")}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/35 hover:text-white/60 hover:bg-white/5 transition-all touch-manipulation mb-1"
           >
-            <span className="text-base">{lang === "en" ? "🇬🇧" : "🇪🇹"}</span>
-            <span>{lang === "en" ? "English" : "አማርኛ"}</span>
+            <span className="text-base">{lang === "om" ? "🇪🇹" : lang === "en" ? "🇬🇧" : "🇪🇹"}</span>
+            <span>{lang === "en" ? "English" : lang === "am" ? "አማርኛ" : "Afaan Oromoo"}</span>
           </button>
           <button
             onClick={onLogout}
@@ -419,8 +419,8 @@ function AdminDashboard({ onLogout, lang, updateLang }: { onLogout: () => void; 
 }
 
 /* ═══════════════════════ DASHBOARD TAB ═══════════════════════ */
-interface PopularItem { id: string; clicks: number; name?: { en: string; am: string }; image?: string; price?: number; }
-interface OrderItem   { menuItemId: string; name: { en: string; am: string }; price: number; quantity: number; }
+interface PopularItem { id: string; clicks: number; name?: { en: string; am: string; om?: string }; image?: string; price?: number; }
+interface OrderItem   { menuItemId: string; name: { en: string; am: string; om?: string }; price: number; quantity: number; }
 interface OrderData   { id: string; tableNumber: number; status: "pending" | "preparing" | "ready" | "delivered"; items: OrderItem[]; createdAt: number; note?: string; }
 
 function orderTotal(o: OrderData) {
@@ -429,10 +429,10 @@ function orderTotal(o: OrderData) {
 
 /* ═══════════════════════ REVENUE CARD ═══════════════════════ */
 const STATUS_DEF = [
-  { key: "delivered" as const, label: { en: "✅ Teslim Edildi", am: "✅ ተረክቧል"   }, color: "#10b981" },
-  { key: "ready"     as const, label: { en: "🚚 Yolda",         am: "🚚 ተዘጋጅቷል"  }, color: "#3b82f6" },
-  { key: "preparing" as const, label: { en: "👨‍🍳 Hazırlanıyor",  am: "👨‍🍳 እየተዘጋጀ"  }, color: "#f59e0b" },
-  { key: "pending"   as const, label: { en: "🟡 Yeni Sipariş", am: "🟡 በጠብቃ"    }, color: "#ef4444" },
+  { key: "delivered" as const, label: { en: "✅ Delivered",  am: "✅ ተረክቧል",  om: "✅ Kennameera"     }, color: "#10b981" },
+  { key: "ready"     as const, label: { en: "🚚 On the way", am: "🚚 ተዘጋጅቷል", om: "🚚 Karaa jira"     }, color: "#3b82f6" },
+  { key: "preparing" as const, label: { en: "👨‍🍳 Preparing", am: "👨‍🍳 እየተዘጋጀ", om: "👨‍🍳 Qophaa'aa"    }, color: "#f59e0b" },
+  { key: "pending"   as const, label: { en: "🟡 New Order",  am: "🟡 በጠብቃ",   om: "🟡 Ajaja Haaraa"  }, color: "#ef4444" },
 ];
 
 function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang }) {
@@ -467,15 +467,15 @@ function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang })
         <div className="flex items-start justify-between mb-5">
           <div>
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-0.5">
-              {lang === "en" ? "Revenue" : "ገቢ"}
+              {lang === "en" ? "Revenue" : lang === "am" ? "ገቢ" : "Galii"}
             </p>
             <p className="text-slate-500 text-[11px]">
-              {lang === "en" ? "Based on current orders" : "ወቅታዊ ትዕዛዞች ላይ ተመስርቶ"}
+              {lang === "en" ? "Based on current orders" : lang === "am" ? "ወቅታዊ ትዕዛዞች ላይ ተመስርቶ" : "Ajajawwan jiran irratti hundaa'uun"}
             </p>
           </div>
           <span className="flex items-center gap-1.5 bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold px-2.5 py-1.5 rounded-full border border-emerald-500/20">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {lang === "en" ? "Live" : "ቀጥታ"}
+            {lang === "en" ? "Live" : lang === "am" ? "ቀጥታ" : "Kallattiin"}
           </span>
         </div>
 
@@ -496,11 +496,11 @@ function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang })
           <div className="flex gap-4 mb-1">
             <div className="text-right">
               <p className="text-white font-black text-xl leading-none">{orders.length}</p>
-              <p className="text-slate-400 text-[11px] mt-0.5">{lang === "en" ? "orders" : "ትዕዛዞች"}</p>
+              <p className="text-slate-400 text-[11px] mt-0.5">{lang === "en" ? "orders" : lang === "am" ? "ትዕዛዞች" : "ajajawwan"}</p>
             </div>
             <div className="text-right">
               <p className="text-white font-black text-xl leading-none">{totalItems}</p>
-              <p className="text-slate-400 text-[11px] mt-0.5">{lang === "en" ? "items" : "ምርቶች"}</p>
+              <p className="text-slate-400 text-[11px] mt-0.5">{lang === "en" ? "items" : lang === "am" ? "ምርቶች" : "wantoota"}</p>
             </div>
           </div>
         </div>
@@ -514,7 +514,7 @@ function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang })
               <DollarSign className="w-7 h-7 text-slate-300" />
             </div>
             <p className="text-slate-400 text-sm font-medium">
-              {lang === "en" ? "No orders yet" : "ዛሬ ምንም ትዕዛዝ የለም"}
+              {lang === "en" ? "No orders yet" : lang === "am" ? "ዛሬ ምንም ትዕዛዝ የለም" : "Ajajni hin jiru"}
             </p>
           </div>
         ) : (
@@ -543,7 +543,7 @@ function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang })
                     {donePct}%
                   </text>
                   <text x={cx} y={cy + 9} textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="600">
-                    {lang === "en" ? "done" : "ተጠናቅ"}
+                    {lang === "en" ? "done" : lang === "am" ? "ተጠናቅ" : "xumurame"}
                   </text>
                 </svg>
               </div>
@@ -593,10 +593,10 @@ function RevenueCard({ orders, lang }: { orders: OrderData[]; lang: AdminLang })
                   </div>
                   <div>
                     <p className="text-emerald-800 text-xs font-bold leading-tight">
-                      {lang === "en" ? "Confirmed Income" : "ተረጋጋጠ ገቢ"}
+                      {lang === "en" ? "Confirmed Income" : lang === "am" ? "ተረጋጋጠ ገቢ" : "Galii Mirkana'e"}
                     </p>
                     <p className="text-emerald-500 text-[11px]">
-                      {lang === "en" ? "Delivered orders" : "የተረከቡ ትዕዛዞች"}
+                      {lang === "en" ? "Delivered orders" : lang === "am" ? "የተረከቡ ትዕዛዞች" : "Ajajawwan kennaman"}
                     </p>
                   </div>
                 </div>
@@ -649,7 +649,7 @@ function RestaurantCharts({ orders, lang }: { orders: OrderData[]; lang: AdminLa
         {payload.map((p, i) => (
           <p key={i} className="font-semibold text-[#1B2A4A]">
             {p.name === "orders"
-              ? `${p.value} ${lang === "en" ? "orders" : "ትዕዛዞች"}`
+              ? `${p.value} ${lang === "en" ? "orders" : lang === "am" ? "ትዕዛዞች" : "ajajawwan"}`
               : `${p.value.toLocaleString()} ETB`}
           </p>
         ))}
@@ -668,22 +668,22 @@ function RestaurantCharts({ orders, lang }: { orders: OrderData[]; lang: AdminLa
             </div>
             <div>
               <p className="text-sm font-bold text-[#1B2A4A] leading-tight">
-                {lang === "en" ? "This Month's Activity" : "የወሩ እንቅስቃሴ"}
+                {lang === "en" ? "This Month's Activity" : lang === "am" ? "የወሩ እንቅስቃሴ" : "Socho'aa Ji'a Kanaa"}
               </p>
               <p className="text-[11px] text-slate-400">
-                {lang === "en" ? "Orders & revenue per day" : "በቀን ትዕዛዞችና ገቢ"}
+                {lang === "en" ? "Orders & revenue per day" : lang === "am" ? "በቀን ትዕዛዞችና ገቢ" : "Ajajawwan fi galii guyyaa guyyaan"}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3 text-[10px] font-semibold">
-            <span className="flex items-center gap-1 text-violet-500"><span className="w-2 h-2 rounded-full bg-violet-500 inline-block" />{lang === "en" ? "Orders" : "ትዕዛዞች"}</span>
-            <span className="flex items-center gap-1 text-emerald-500"><span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />{lang === "en" ? "Revenue" : "ገቢ"}</span>
+            <span className="flex items-center gap-1 text-violet-500"><span className="w-2 h-2 rounded-full bg-violet-500 inline-block" />{lang === "en" ? "Orders" : lang === "am" ? "ትዕዛዞች" : "Ajajawwan"}</span>
+            <span className="flex items-center gap-1 text-emerald-500"><span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />{lang === "en" ? "Revenue" : lang === "am" ? "ገቢ" : "Galii"}</span>
           </div>
         </div>
         {!hasData ? (
           <div className="py-8 flex flex-col items-center justify-center text-slate-300">
             <TrendingUp className="w-10 h-10 mb-2" />
-            <p className="text-sm font-medium">{lang === "en" ? "No activity yet" : "ምንም እንቅስቃሴ የለም"}</p>
+            <p className="text-sm font-medium">{lang === "en" ? "No activity yet" : lang === "am" ? "ምንም እንቅስቃሴ የለም" : "Socho'aan hin jiru"}</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={160}>
@@ -776,14 +776,14 @@ function DashboardTab({ setActiveTab, lang }: { setActiveTab: (t: Tab) => void; 
                   <Package className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-[10px] font-bold text-violet-400 uppercase tracking-[0.15em]">
-                  {lang === "en" ? "Menu" : "ሜኑ"}
+                  {lang === "en" ? "Menu" : lang === "am" ? "ሜኑ" : "Menu"}
                 </span>
               </div>
               <div>
                 <p className="text-4xl font-black text-violet-700 leading-none tabular-nums">{menu.length}</p>
                 <p className="text-violet-500 text-sm font-semibold mt-1.5">{t("totalItems", lang)}</p>
                 <p className="text-violet-400 text-xs mt-0.5">
-                  {lang === "en" ? "Active menu items" : "ንቁ የሜኑ ምርቶች"}
+                  {lang === "en" ? "Active menu items" : lang === "am" ? "ንቁ የሜኑ ምርቶች" : "Wantoota socho'aa"}
                 </p>
               </div>
             </div>
@@ -801,7 +801,7 @@ function DashboardTab({ setActiveTab, lang }: { setActiveTab: (t: Tab) => void; 
                   <Table2 className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-[10px] font-bold text-blue-400 uppercase tracking-[0.15em]">
-                  {lang === "en" ? "Tables" : "ጠረጴዛዎች"}
+                  {lang === "en" ? "Tables" : lang === "am" ? "ጠረጴዛዎች" : "Xarabbezota"}
                 </span>
               </div>
               <div>
@@ -811,7 +811,7 @@ function DashboardTab({ setActiveTab, lang }: { setActiveTab: (t: Tab) => void; 
                 </div>
                 <p className="text-blue-500 text-sm font-semibold mt-1.5">{t("occupiedTbl", lang)}</p>
                 <p className="text-blue-400 text-xs mt-0.5">
-                  {lang === "en" ? "Tables currently in use" : "አሁን ጥቅም ላይ ያሉ"}
+                  {lang === "en" ? "Tables currently in use" : lang === "am" ? "አሁን ጥቅም ላይ ያሉ" : "Amma fayyadamaa jiran"}
                 </p>
               </div>
             </div>
@@ -830,15 +830,15 @@ function DashboardTab({ setActiveTab, lang }: { setActiveTab: (t: Tab) => void; 
           </div>
           <div>
             <h3 className="font-bold text-[#1B2A4A] text-sm leading-tight">
-              {lang === "en" ? "Popular Items" : "ታዋቂ ምርቶች"}
+              {lang === "en" ? "Popular Items" : lang === "am" ? "ታዋቂ ምርቶች" : "Wantoota Beekaman"}
             </h3>
             <p className="text-slate-400 text-[11px]">
-              {lang === "en" ? "Most viewed by customers" : "ደምበኞች ብዙ የተመለከቱ"}
+              {lang === "en" ? "Most viewed by customers" : lang === "am" ? "ደምበኞች ብዙ የተመለከቱ" : "Maamilootaan baay'ee ilaalamani"}
             </p>
           </div>
           <div className="ml-auto flex items-center gap-1 text-slate-300 text-[11px]">
             <MousePointerClick className="w-3 h-3" />
-            {lang === "en" ? "clicks" : "ጠቅታዎች"}
+            {lang === "en" ? "clicks" : lang === "am" ? "ጠቅታዎች" : "cuqaasaa"}
           </div>
         </div>
 
@@ -859,7 +859,7 @@ function DashboardTab({ setActiveTab, lang }: { setActiveTab: (t: Tab) => void; 
           <div className="py-8 text-center">
             <MousePointerClick className="w-8 h-8 text-slate-200 mx-auto mb-2" />
             <p className="text-slate-400 text-sm">
-              {lang === "en" ? "No data yet — customers haven't browsed the menu" : "ገና ምንም ዳታ የለም — ደምበኞች ሜኑ አልጎበኙም"}
+              {lang === "en" ? "No data yet — customers haven't browsed the menu" : lang === "am" ? "ገና ምንም ዳታ የለም — ደምበኞች ሜኑ አልጎበኙም" : "Deetaa hin jiru — maamilootni menu hin ilaalin"}
             </p>
           </div>
         ) : (
@@ -1228,8 +1228,10 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
   const [image, setImage]   = useState(initialData?.image || "");
   const [nameEn, setNameEn] = useState(initialData?.name?.en || "");
   const [nameAm, setNameAm] = useState(initialData?.name?.am || "");
+  const [nameOm, setNameOm] = useState(initialData?.name?.om || "");
   const [descEn, setDescEn] = useState(initialData?.description?.en || "");
   const [descAm, setDescAm] = useState(initialData?.description?.am || "");
+  const [descOm, setDescOm] = useState(initialData?.description?.om || "");
   const [uploading, setUploading]     = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -1274,8 +1276,8 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
   function handleSave() {
     const base = nameEn || nameAm || `item-${Date.now()}`;
     const id = initialData?.id || base.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 48) || `item-${Date.now()}`;
-    const nameMap: LangMap = { en: nameEn, am: nameAm };
-    const descMap: LangMap = { en: descEn, am: descAm };
+    const nameMap: LangMap = { en: nameEn, am: nameAm, om: nameOm || undefined };
+    const descMap: LangMap = { en: descEn, am: descAm, om: descOm || undefined };
     onSave({ id, name: nameMap, description: descMap, price: Number(price), category, image });
   }
 
@@ -1349,7 +1351,7 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
                       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
                         <h4 className="font-bold text-[#1B2A4A] text-sm">
-                          {lang === "en" ? "Adjust Photo" : "ፎቶ አስተካክል"}
+                          {lang === "en" ? "Adjust Photo" : lang === "am" ? "ፎቶ አስተካክል" : "Fakkii Sirreessi"}
                         </h4>
                         <button onClick={() => setPendingFile(null)} className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 transition-colors">
                           <X className="w-4 h-4" />
@@ -1366,7 +1368,7 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
                         </div>
                         <div className="space-y-1.5">
                           <div className="flex justify-between text-[11px] text-slate-500">
-                            <span>{lang === "en" ? "Zoom" : "ማጉሊያ"}</span>
+                            <span>{lang === "en" ? "Zoom" : lang === "am" ? "ማጉሊያ" : "Guddisi"}</span>
                             <span>{Math.round(cropScale * 100)}%</span>
                           </div>
                           <input
@@ -1384,7 +1386,7 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
                             onClick={() => setPendingFile(null)}
                             className="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-600 font-medium touch-manipulation"
                           >
-                            {lang === "en" ? "Cancel" : "ሰርዝ"}
+                            {t("cancel", lang)}
                           </button>
                           <button
                             onClick={handleCropUpload}
@@ -1393,7 +1395,7 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
                           >
                             {uploading
                               ? <><div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />{t("uploading", lang)}</>
-                              : (lang === "en" ? "Upload" : "ጫን")}
+                              : (lang === "en" ? "Upload" : lang === "am" ? "ጫን" : "Fe'i")}
                           </button>
                         </div>
                       </div>
@@ -1430,8 +1432,8 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
               </div>
             </div>
 
-            {/* ── Row 2: English & Amharic side by side ── */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* ── Row 2: English, Amharic & Oromo ── */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* English */}
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5">
@@ -1483,6 +1485,33 @@ function MenuItemForm({ categories, initialData, onSave, onCancel, isSaving, lan
                     className={cn(inputCls, "resize-none")}
                     rows={3}
                     placeholder="ምሳሌ፦ ከዕፅዋት ጋር የተጠበሰ ዶሮ"
+                  />
+                </div>
+              </div>
+
+              {/* Oromo */}
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-base">🟢</span>
+                  <span className="text-xs font-bold text-[#1B2A4A]">Afaan Oromoo</span>
+                </div>
+                <div>
+                  <label className="block text-[11px] text-slate-400 mb-1">{t("itemName", lang)}</label>
+                  <input
+                    value={nameOm}
+                    onChange={e => setNameOm(e.target.value)}
+                    className={inputCls}
+                    placeholder="fkn. Loonii Qanafame"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-slate-400 mb-1">{t("description", lang)}</label>
+                  <textarea
+                    value={descOm}
+                    onChange={e => setDescOm(e.target.value)}
+                    className={cn(inputCls, "resize-none")}
+                    rows={3}
+                    placeholder="fkn. Loonii qanafame mi'aawoo dabalatee"
                   />
                 </div>
               </div>
@@ -1543,7 +1572,7 @@ function CategoriesTab({ lang }: { lang: AdminLang }) {
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [editCat, setEditCat]   = useState<Category | null>(null);
-  const [form, setForm]         = useState({ id: "", en: "", am: "" });
+  const [form, setForm]         = useState({ id: "", en: "", am: "", om: "" });
 
   const { data: categories = [] } = useQuery<Category[]>({ queryKey: ["admin-categories"], queryFn: async () => { const r = await fetch(`${API_BASE}/categories`); return r.json(); }, placeholderData: INITIAL_CATEGORIES as unknown as Category[], staleTime: 5 * 60_000, gcTime: 30 * 60_000 });
   const saveMutation = useMutation({
@@ -1558,7 +1587,7 @@ function CategoriesTab({ lang }: { lang: AdminLang }) {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-categories"] })
   });
 
-  function openAdd() { setEditCat(null); setForm({ id: "", en: "", am: "" }); setShowForm(true); }
+  function openAdd() { setEditCat(null); setForm({ id: "", en: "", am: "", om: "" }); setShowForm(true); }
 
   const catName = (cat: Category) => cat.name?.[lang] || cat.name?.en || cat.id;
 
@@ -1628,12 +1657,27 @@ function CategoriesTab({ lang }: { lang: AdminLang }) {
                   {form.am && <Check className="w-4 h-4 text-green-500 flex-shrink-0" />}
                 </div>
               </div>
+              {/* Oromo */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 mb-1.5">
+                  🟢 Afaan Oromoo
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    value={form.om}
+                    onChange={e => setForm({ ...form, om: e.target.value })}
+                    className={inputCls}
+                    placeholder="fkn. Qophii Jalqabaa"
+                  />
+                  {form.om && <Check className="w-4 h-4 text-green-500 flex-shrink-0" />}
+                </div>
+              </div>
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={() => {
                     const base = form.en || form.am || `cat-${Date.now()}`;
                     const id = editCat?.id || base.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 48) || `cat-${Date.now()}`;
-                    saveMutation.mutate({ id, name: { en: form.en, am: form.am }, order: editCat?.order || categories.length + 1 });
+                    saveMutation.mutate({ id, name: { en: form.en, am: form.am, om: form.om || undefined }, order: editCat?.order || categories.length + 1 });
                   }}
                   disabled={saveMutation.isPending || !form.en}
                   className="flex items-center gap-2 bg-[#C1440E] hover:bg-[#a83a0c] text-white px-5 py-2.5 rounded-xl font-semibold text-sm disabled:opacity-40 transition-colors touch-manipulation"
@@ -1673,7 +1717,7 @@ function CategoriesTab({ lang }: { lang: AdminLang }) {
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-slate-800 text-sm">{catName(cat)}</p>
                   <p className="text-slate-400 text-xs truncate mt-0.5">
-                    {[cat.name?.en, cat.name?.am].filter(Boolean).join("  ·  ")}
+                    {[cat.name?.en, cat.name?.am, cat.name?.om].filter(Boolean).join("  ·  ")}
                   </p>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
@@ -1681,7 +1725,7 @@ function CategoriesTab({ lang }: { lang: AdminLang }) {
                     onClick={() => {
                       if (editCat?.id === cat.id && showForm) { setShowForm(false); setEditCat(null); return; }
                       setEditCat(cat);
-                      setForm({ id: cat.id, en: cat.name.en, am: cat.name.am });
+                      setForm({ id: cat.id, en: cat.name.en, am: cat.name.am, om: cat.name.om || "" });
                       setShowForm(true);
                     }}
                     className={cn(
@@ -1906,10 +1950,10 @@ function TablesTab({ lang }: { lang: AdminLang }) {
 /* ═══════════════════════ REVIEWS TAB ════════════════════════ */
 const MOOD_EMOJI: Record<string, string> = { Excellent: "😍", Good: "😊", Okay: "😐", Poor: "😕" };
 const MOOD_LABEL: Record<string, Record<AdminLang, string>> = {
-  Excellent: { en: "Excellent", am: "አስደናቂ"      },
-  Good:      { en: "Good",      am: "ጥሩ"          },
-  Okay:      { en: "Okay",      am: "መካከለኛ"       },
-  Poor:      { en: "Poor",      am: "አልተመቸኝም"    },
+  Excellent: { en: "Excellent", am: "አስደናቂ",    om: "Baay'ee Gaarii" },
+  Good:      { en: "Good",      am: "ጥሩ",       om: "Gaarii"         },
+  Okay:      { en: "Okay",      am: "መካከለኛ",    om: "Giddugaleessa"  },
+  Poor:      { en: "Poor",      am: "አልተመቸኝም", om: "Gaaritti Miti"  },
 };
 
 function ReviewsTab({ lang }: { lang: AdminLang }) {
@@ -1968,7 +2012,7 @@ function ReviewsTab({ lang }: { lang: AdminLang }) {
       {isLoading ? (
         <div className="flex items-center justify-center py-16 text-slate-400 gap-2">
           <Circle className="w-4 h-4 animate-spin" />
-          <span className="text-sm">{lang === "en" ? "Loading…" : "እየጫነ..."}</span>
+          <span className="text-sm">{lang === "en" ? "Loading…" : lang === "am" ? "እየጫነ..." : "Fe'aa jira…"}</span>
         </div>
       ) : reviews.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 bg-white rounded-2xl border border-slate-100 shadow-sm gap-3">
@@ -1993,7 +2037,7 @@ function ReviewsTab({ lang }: { lang: AdminLang }) {
                     {/* Top row: table + mood + stars + delete */}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-[11px] font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">
-                        {lang === "en" ? `Table ${review.tableNumber || review.tableId}` : `ጠረጴዛ ${review.tableNumber || review.tableId}`}
+                        {lang === "en" ? "Table" : lang === "am" ? "ጠረጴዛ" : "Xarabbeza"} {review.tableNumber || review.tableId}
                       </span>
                       {review.mood && (
                         <span className="text-[11px] font-semibold text-slate-600 flex items-center gap-1">
@@ -2073,7 +2117,7 @@ function SettingsTab({ lang }: { lang: AdminLang }) {
           {t("waiterPinLabel", lang)}
         </h2>
         <p className="text-sm text-slate-400 mt-0.5 ml-7">
-          {lang === "en" ? "PIN used by waiters to access the waiter panel" : "አስተናጋጆች ወደ ፓነሉ ለመግባት የሚጠቀሙት PIN"}
+          {lang === "en" ? "PIN used by waiters to access the waiter panel" : lang === "am" ? "አስተናጋጆች ወደ ፓነሉ ለመግባት የሚጠቀሙት PIN" : "PIN qoree bitootni panala seenuuf fayyadaman"}
         </p>
       </div>
 
